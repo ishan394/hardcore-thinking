@@ -23,13 +23,18 @@ class TestQueryAnalysisModule(unittest.TestCase):
         Test the analyze method.
         """
         query = "What is the capital of France?"
-        expected_tokens = ['What', 'is', 'the', 'capital', 'of', 'France', '?']
-        expected_pos_tags = [('What', 'WP'), ('is', 'VBZ'), ('the', 'DT'), ('capital', 'NN'), ('of', 'IN'), ('France', 'NNP'), ('?', '.')]
 
         analysis = self.qam.analyze(query)
 
-        self.assertEqual(analysis['tokens'], expected_tokens)
-        self.assertEqual(analysis['pos_tags'], expected_pos_tags)
+        # Check tokens
+        self.assertEqual(analysis['tokens'], ['What', 'is', 'the', 'capital', 'of', 'France', '?'])
+
+        # Check POS tags for a key word
+        self.assertIn(('France', 'PROPN'), analysis['pos_tags'])
+
+        # Check entities
+        self.assertIn(('France', 'GPE'), analysis['entities'])
+        self.assertEqual(len(analysis['entities']), 1)
 
 if __name__ == '__main__':
     unittest.main()

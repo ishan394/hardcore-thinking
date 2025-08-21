@@ -5,53 +5,53 @@ This module is responsible for understanding user queries.
 It uses NLP techniques to identify intent, entities, and context.
 """
 
-import nltk
+import spacy
 
 class QueryAnalysisModule:
     """
-    A class to analyze user queries.
+    A class to analyze user queries using spacy.
     """
 
     def __init__(self):
         """
         Initializes the QueryAnalysisModule.
-        Downloads necessary NLTK data.
+        Loads the spacy model, downloading it if necessary.
         """
-        self._ensure_nltk_resources()
+        self.nlp = self._load_spacy_model()
 
-    def _ensure_nltk_resources(self):
+    def _load_spacy_model(self):
         """
-        Ensures that the necessary NLTK resources are available.
+        Loads the spacy model, downloading it if necessary.
         """
-        # It appears that in some environments, punkt_tab needs to be downloaded separately.
-        resources = {
-            "tokenizers/punkt": "punkt",
-            "taggers/averaged_perceptron_tagger": "averaged_perceptron_tagger",
-            "tokenizers/punkt_tab": "punkt_tab",
-            "taggers/averaged_perceptron_tagger_eng": "averaged_perceptron_tagger_eng",
-        }
-        for path, name in resources.items():
-            try:
-                nltk.data.find(path)
-            except LookupError:
-                nltk.download(name)
+        try:
+            return spacy.load("en_core_web_sm")
+        except OSError:
+            print("Downloading spacy model 'en_core_web_sm'...")
+            from spacy.cli import download
+            download("en_core_web_sm")
+            return spacy.load("en_core_web_sm")
 
     def analyze(self, query: str) -> dict:
         """
-        Analyzes a user query to extract tokens and part-of-speech tags.
+        Analyzes a user query to extract tokens, part-of-speech tags,
+        and named entities.
 
         Args:
             query: The user query string.
 
         Returns:
-            A dictionary containing the tokens and POS tags.
+            A dictionary containing the tokens, POS tags, and named entities.
         """
-        tokens = nltk.word_tokenize(query)
-        pos_tags = nltk.pos_tag(tokens)
+        doc = self.nlp(query)
+
+        tokens = [token.text for token in doc]
+        pos_tags = [(token.text, token.pos_) for token in doc]
+        entities = [(ent.text, ent.label_) for ent in doc.ents]
 
         return {
             "tokens": tokens,
-            "pos_tags": pos_tags
+            "pos_tags": pos_tags,
+            "entities": entities
         }
 
 if __name__ == '__main__':
