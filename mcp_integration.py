@@ -3,11 +3,19 @@ import os
 import requests
 
 # --- Configuration ---
-# TODO: Replace with your OpenRouter API key
-OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "YOUR_API_KEY")
 API_HOST = 'https://openrouter.ai/api/v1'
-YOUR_SITE_URL = 'http://localhost:3000' # Optional, for OpenRouter ranking
-YOUR_SITE_NAME = 'MCP Integration' # Optional, for OpenRouter ranking
+
+# Load configuration from environment variables
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY")
+YOUR_SITE_URL = os.environ.get("YOUR_SITE_URL", "http://localhost")
+YOUR_SITE_NAME = os.environ.get("YOUR_SITE_NAME", "MCP Integration")
+
+def check_api_key():
+    """Check if the API key is set and exit if not."""
+    if not OPENROUTER_API_KEY:
+        print("Error: The OPENROUTER_API_KEY environment variable is not set.")
+        print("Please set the environment variable and try again.")
+        exit(1)
 
 # --- Manifesto Protocol ---
 def load_manifesto(filepath="manifesto.json"):
@@ -27,10 +35,6 @@ def chat_with_openrouter(messages, model="openai/gpt-3.5-turbo"):
     """
     Sends a chat request to the OpenRouter API and returns the response.
     """
-    if OPENROUTER_API_KEY == "YOUR_API_KEY":
-        print("Error: Please replace 'YOUR_API_KEY' with your actual OpenRouter API key.")
-        return None
-
     headers = {
         "Authorization": f"Bearer {OPENROUTER_API_KEY}",
         "HTTP-Referer": YOUR_SITE_URL,
@@ -64,6 +68,28 @@ def chat_with_openrouter(messages, model="openai/gpt-3.5-turbo"):
         return None
 
 # --- Framework Implementation ---
+
+def _print_phase_intro(phase_num, phase_data):
+    """Prints the introduction and details for a given phase."""
+    try:
+        phase_name = phase_data['Name']
+        commands = phase_data['Commands']
+        outputs = phase_data['Outputs']
+    except KeyError as e:
+        print(f"\nError: Malformed 'manifesto.json' in phase {phase_num}. Missing key: {e}")
+        return False # Indicate failure
+
+    print("\n" + "="*50)
+    print(f"Phase {phase_num}: {phase_name}")
+    print("="*50)
+    print("Commands for this phase:")
+    for command in commands:
+        print(f"  - {command}")
+    print("\nOutputs for this phase:")
+    for output in outputs:
+        print(f"  - {output}")
+    return True # Indicate success
+
 def run_cef_framework(manifesto):
     """Runs the Context Engineering Framework (CEF) interactively."""
     print("\n" + "*"*60)
@@ -92,23 +118,8 @@ ask clarifying questions, and synthesize the information to help them achieve th
     messages = [{"role": "system", "content": system_message}]
 
     for phase_num, phase_data in phases.items():
-        print("\n" + "="*50)
-        try:
-            phase_name = phase_data['Name']
-            commands = phase_data['Commands']
-            outputs = phase_data['Outputs']
-        except KeyError as e:
-            print(f"\nError: Malformed 'manifesto.json' in phase {phase_num}. Missing key: {e}")
-            continue # Skip to the next phase
-
-        print(f"Phase {phase_num}: {phase_name}")
-        print("="*50)
-        print("Commands for this phase:")
-        for command in commands:
-            print(f"  - {command}")
-        print("\nOutputs for this phase:")
-        for output in outputs:
-            print(f"  - {output}")
+        if not _print_phase_intro(phase_num, phase_data):
+            continue # Skip to the next phase if intro fails
 
         print("\nPlease provide your input for this phase:")
         user_input = input("> ")
@@ -165,10 +176,25 @@ def run_ewdr_framework(manifesto):
     print("\n--- Running Extended Wide-Deep Research (EWDR) framework ---")
     print("EWDR Framework execution is not yet implemented.")
 
-
 # --- Main Application ---
+
+def get_framework_function(key):
+    """Returns the function for a given framework key."""
+    # This mapping allows us to connect JSON keys to Python functions
+    function_map = {
+        "CEF": run_cef_framework,
+        "TDF": run_tdf_framework,
+        "ACDF": run_acdf_framework,
+        "SASF": run_sasf_framework,
+        "IHTF": run_ihtf_framework,
+        "EWDR": run_ewdr_framework,
+    }
+    return function_map.get(key)
+
 def main():
     """Main function to run the MCP integration application."""
+    check_api_key()
+
     print("="*60)
     print(" " * 12 + "Manifesto Protocol (MCP) Integration")
     print("="*60)
@@ -180,30 +206,43 @@ def main():
         print("\nCould not load the manifesto.json file. Exiting.")
         return
 
-    frameworks = {
-        "1": ("Context Engineering Framework (CEF)", run_cef_framework),
-        "2": ("Telescopic Deterministic Framework (TDF)", run_tdf_framework),
-        "3": ("Academic Contextual-Deterministic Framework (ACDF)", run_acdf_framework),
-        "4": ("Semantic-Academic-Scholarly Framework (SASF)", run_sasf_framework),
-        "5": ("Integrated Hermeneutic-Telescopic Framework (IHTF)", run_ihtf_framework),
-        "6": ("Extended Wide-Deep Research (EWDR)", run_ewdr_framework),
-    }
+    try:
+        json_frameworks = manifesto["ManifestoProtocol"]["Frameworks"]
+    except KeyError:
+        print("\nError: Malformed 'manifesto.json'. Missing 'Frameworks' section.")
+        return
+
+    # Dynamically build the menu
+    menu_items = {}
+    for i, (key, data) in enumerate(json_frameworks.items(), 1):
+        full_name = data.get("FullName", key)
+        menu_items[str(i)] = {
+            "key": key,
+            "name": f"{key} ({full_name})",
+            "func": get_framework_function(key)
+        }
 
     try:
         while True:
             print("\n" + "-"*60)
             print("Please select a framework to begin:")
-            for key, (name, _) in frameworks.items():
-                print(f"  [{key}] {name}")
-            print(f"  [{len(frameworks) + 1}] Exit")
+            for key, item in menu_items.items():
+                status = "" if item["func"] else " (Not Implemented)"
+                print(f"  [{key}] {item['name']}{status}")
+
+            exit_option = len(menu_items) + 1
+            print(f"  [{exit_option}] Exit")
             print("-"*60)
 
-            choice = input(f"Enter your choice (1-{len(frameworks) + 1}): ")
+            choice = input(f"Enter your choice (1-{exit_option}): ")
 
-            if choice in frameworks:
-                _, framework_func = frameworks[choice]
-                framework_func(manifesto)
-            elif choice == str(len(frameworks) + 1):
+            if choice in menu_items:
+                selected = menu_items[choice]
+                if selected["func"]:
+                    selected["func"](manifesto)
+                else:
+                    print(f"\nSorry, the '{selected['name']}' framework is not yet implemented.")
+            elif choice == str(exit_option):
                 print("\nThank you for using the MCP Integration. Goodbye!")
                 break
             else:
