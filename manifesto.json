@@ -1,0 +1,142 @@
+{
+  "ManifestoProtocol": {
+    "MetaPrinciple": {
+      "Name": "Brachistochrone Innovation Principle",
+      "Definition": "Widening inquiry at the start accelerates and strengthens deep analysis, analogous to the cycloid path.",
+      "Heuristic": "Invest ~20% effort in width to improve the deep 80%."
+    },
+    "Frameworks": {
+      "CEF": {
+        "FullName": "Context Engineering Framework",
+        "Phases": {
+          "1": {
+            "Name": "Define & Bound",
+            "Commands": [
+              "State Core Problem",
+              "Define Success Metrics",
+              "List Constraints"
+            ],
+            "Outputs": ["Problem statement", "Metric set", "Constraint register"]
+          },
+          "2": {
+            "Name": "Map Context (Wide)",
+            "Commands": [
+              "Analyze 6 lenses: Sociocultural, Economic, Environmental, Political/Regulatory, Technological, Temporal",
+              "Identify 3–5 Critical Nodes"
+            ],
+            "Outputs": ["Ranked findings", "Critical node list"]
+          },
+          "3": {
+            "Name": "Decompose & Analyze (Deep)",
+            "Commands": [
+              "Select top 3–5 nodes",
+              "Apply first principles",
+              "Quantify constraints",
+              "Establish causal chains"
+            ],
+            "Outputs": ["Principles log", "Quantified constraints", "Failure modes"]
+          },
+          "4": {
+            "Name": "Synthesize & Design (Fuse)",
+            "Commands": [
+              "Generate 3 solution concepts (A Pragmatic, B Balanced, C Transformative)",
+              "Map to findings and proofs"
+            ],
+            "Outputs": ["Concept dossiers with pros/cons and rationale"]
+          },
+          "5": {
+            "Name": "Pressure Test & Refine (Validate)",
+            "Commands": [
+              "Conduct Second-order effects analysis",
+              "Run Pre-mortem",
+              "Evaluate Stakeholder conflicts"
+            ],
+            "Outputs": ["Risk register", "Refined solution", "Implementation roadmap"]
+          }
+        },
+        "Deliverables": [
+          "Executive Summary",
+          "Implementation Roadmap",
+          "Risk Register"
+        ]
+      },
+      "TDF": {
+        "FullName": "Telescopic Deterministic Framework",
+        "Phases": {
+          "1": "Far-Away View (Macro paradigms)",
+          "2": "Deterministic Linking (Because → Therefore chains)",
+          "3": "Focused Deep Research (Quantified answers)",
+          "4": "Synthetic Conclusion (Core Verdict, Confidence Interval)"
+        },
+        "Deliverable": "Deterministic Verdict Template"
+      },
+      "ACDF": {
+        "FullName": "Academic Contextual-Deterministic Framework",
+        "Phases": [
+          "Contextual Hermeneutics",
+          "Theoretical Decomposition",
+          "Methodological Grounding",
+          "Knowledge Synthesis",
+          "Critical Validation"
+        ]
+      },
+      "SASF": {
+        "FullName": "Semantic-Academic-Scholarly Framework",
+        "Specialization": [
+          "Semantic genealogy",
+          "Discourse analysis",
+          "Concept-level formalization"
+        ]
+      },
+      "IHTF": {
+        "FullName": "Integrated Hermeneutic-Telescopic Framework",
+        "Phases": [
+          "Contextual Telescoping (Planetary → Textual)",
+          "Semantic Determinism (Lexical archaeology, Concept mapping)",
+          "Hermeneutic Synthesis (Horizontal & Vertical reading)",
+          "Scholantic Validation (Falsification & Argument architecture)"
+        ]
+      },
+      "EWDR": {
+        "FullName": "Extended Wide-Deep Research",
+        "Phases": [
+          "Wide-aperture scanning",
+          "Pattern recognition & hypotheses",
+          "Targeted deep dives",
+          "Synthesis & validation"
+        ],
+        "QualityChecks": "High Effort Checks at each stage"
+      }
+    },
+    "QualityMetrics": {
+      "MethodologicalRigor": [
+        "Contextual comprehensiveness score",
+        "Semantic precision measure",
+        "Theoretical consistency index",
+        "Argumentative coherence rating"
+      ],
+      "ScholarlyImpact": [
+        "Originality coefficient",
+        "Interdisciplinary relevance index",
+        "Methodological innovation rating"
+      ],
+      "VerificationProtocols": [
+        "Multi-stage peer review",
+        "Transparent process documentation",
+        "Open data publishing",
+        "Replicability standards"
+      ]
+    },
+    "Heuristics": [
+      "Cast a wide net: ≥3 unrelated disciplines in Phase 1",
+      "Use primary sources and quantified constraints in Phase 3",
+      "Maintain explicit Because → Therefore causal chains",
+      "Apply brachistochrone logic for effort allocation"
+    ],
+    "UseCases": {
+      "Research": "Apply ACDF for critical editions, peer-reviewed articles",
+      "Policy": "Apply TDF for macro-forces → deterministic pathways → policy verdicts",
+      "Engineering": "Apply CEF for product design, prototypes, validation tests"
+    }
+  }
+}
