@@ -1,0 +1,24 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.venv/
+env/
+.env
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+wheels/
+pip-wheel-metadata/
+
+# IDE / editor specific
+.idea/
+.vscode/
+*.swp
+*.swo
